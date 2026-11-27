@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>محاضرات باور سيستم ١</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* layout: header with sagging line > sticky 8 tabs > slide stage > interactive panels (2-col grid, stacks on phone) */
+:root{--bg:#eef2f5;--surface:#fff;--ink:#12283a;--muted:#566b7c;--line:#cfd9e1;--accent:#b45309;--accent-ink:#fff;--teal:#0f766e;--soft:#e3eaef;--good:#15803d;--bad:#b91c1c;--warn:#fff3d6;
+--body:'Cairo',Tahoma,sans-serif;--mono:'IBM Plex Mono',Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1721;--surface:#132331;--ink:#e6eef4;--muted:#9bb0c0;--line:#2a4054;--accent:#f0a63c;--accent-ink:#1a1204;--teal:#4fd1c0;--soft:#1b3042;--good:#6ddc8b;--bad:#ff8f8f;--warn:#3a2e12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1721;--surface:#132331;--ink:#e6eef4;--muted:#9bb0c0;--line:#2a4054;--accent:#f0a63c;--accent-ink:#1a1204;--teal:#4fd1c0;--soft:#1b3042;--good:#6ddc8b;--bad:#ff8f8f;--warn:#3a2e12;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+header h1{font-size:clamp(1.5rem,4.5vw,2.3rem);margin:0;font-weight:800;line-height:1.4}
+header p{margin:0;color:var(--muted)}
+header svg{width:100%;height:64px;display:block}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);padding:10px 0;display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+@media(max-width:600px){nav{gap:3px}nav button{font-size:0;padding:4px 0}nav button b{font-size:1.1rem}}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;line-height:1.5}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button[aria-selected="true"],button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+nav button{padding:6px 2px;font-size:.8rem}
+nav button b{display:block;font-size:1.15rem;font-family:var(--mono)}
+h2{font-size:1.35rem;margin:16px 0 4px}h3{font-size:1.08rem;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 12px}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px}
+.frame{position:relative;background:#fff;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;border-radius:6px;overflow:hidden;touch-action:pan-y;cursor:zoom-in}
+.frame img{width:100%;height:100%;object-fit:contain}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;direction:ltr}
+.bar input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}
+.count{font-family:var(--mono);min-width:5.5em;text-align:center}
+.thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:10px;direction:ltr;padding-bottom:6px}
+.thumbs button{flex:0 0 96px;padding:2px;background:#fff;height:58px}
+.thumbs img{width:100%;height:100%;object-fit:contain;display:block}
+.thumbs button.on{outline:3px solid var(--accent)}
+.note{background:var(--warn);border-radius:8px;padding:8px 12px;margin-top:10px}
+.zoom{position:fixed;inset:0;background:#000e;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 8px calc(env(safe-area-inset-bottom,0px) + 10px);gap:10px;direction:ltr}
+.zoom img{max-width:100%;max-height:calc(100% - 60px);background:#fff}
+.zoom div{display:flex;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.card.wide{grid-column:1/-1}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}
+label{display:flex;flex-direction:column;justify-content:flex-end;font-size:.82rem;color:var(--muted);gap:2px}
+input[type=number],select,input[type=text]{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:5px 8px;color:var(--ink);width:100%;direction:ltr;font-family:var(--mono);font-size:.9rem}
+input[type=range]{width:100%;accent-color:var(--accent);direction:ltr}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font-size:.85rem}
+.out{border-top:2px solid var(--teal);margin-top:10px;padding-top:6px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:3px 0;flex-wrap:wrap}
+.row b{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;color:var(--teal)}
+.f{direction:ltr;text-align:left;font-family:var(--mono);background:var(--soft);border-radius:7px;padding:6px 10px;overflow-x:auto;white-space:nowrap;font-size:.86rem;margin:6px 0}
+.viz svg{width:100%;height:auto;display:block;direction:ltr;margin-top:8px}
+.viz svg text{fill:var(--ink);font-family:var(--mono);font-size:12px}
+.detail{background:var(--soft);border-radius:8px;padding:10px 12px;margin-top:10px}
+.q{border-top:1px solid var(--line);padding:12px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px}
+.q .opts button{text-align:start}
+.q button.right{background:var(--good);color:var(--surface);border-color:var(--good)}
+.q button.wrong{background:var(--bad);color:var(--surface);border-color:var(--bad)}
+.why{margin-top:8px;color:var(--muted)}
+.score{font-weight:800;color:var(--teal)}
+table{border-collapse:collapse;width:100%;font-size:.85rem}td,th{border:1px solid var(--line);padding:4px 8px;text-align:center}
+.scroll{overflow-x:auto}
+bdi,.en{unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<div class="wrap" dir="rtl" lang="ar">
+<header>
+<h1>Electrical Power System 1</h1>
+<p>محاضرات د. محمد فراج · تالتة قوى وآلات · ٨ محاضرات بالسلايدات الأصلية وتحتيها تطبيق تفاعلي</p>
+<svg viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true">
+<g stroke="var(--muted)" stroke-width="1.5" fill="none"><path d="M40 62 55 8 70 62M45 44H65M50 26H60M35 12H75M480 62 495 8 510 62M485 44H505M490 26H500M475 12H515M930 62 945 8 960 62M935 44H955M940 26H950M925 12H965"/></g>
+<g stroke="var(--accent)" stroke-width="2" fill="none"><path d="M0 18Q18 20 35 12Q255 62 475 12M515 12Q720 62 925 12M965 12Q983 20 1000 18M75 12Q295 62 495 8M495 8Q720 56 945 8"/></g></svg>
+</header>
+<nav id="tabs" role="tablist"></nav>
+<main id="main"></main>
+</div>
+<script>
+const $=(t,a={},...kids)=>{const e=document.createElement(t);for(const k in a){if(k==='class')e.className=a[k];else if(k==='html')e.innerHTML=a[k];else if(k.startsWith('on'))e[k]=a[k];else e.setAttribute(k,a[k])}e.append(...kids.filter(x=>x!=null));return e};
+const store={get(k,d){try{const v=localStorage.getItem('ps1.'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('ps1.'+k,JSON.stringify(v))}catch{}}};
+const L=[];
+const fx=(x,d=3)=>Number.isFinite(x)?(+x.toFixed(d)).toString():'—';
+/* complex */
+const C=(r,i=0)=>({r,i}),add=(a,b)=>C(a.r+b.r,a.i+b.i),mul=(a,b)=>C(a.r*b.r-a.i*b.i,a.r*b.i+a.i*b.r),
+div=(a,b)=>{const d=b.r*b.r+b.i*b.i;return C((a.r*b.r+a.i*b.i)/d,(a.i*b.r-a.r*b.i)/d)},mag=a=>Math.hypot(a.r,a.i),ang=a=>Math.atan2(a.i,a.r)*180/Math.PI,
+pol=(m,d)=>C(m*Math.cos(d*Math.PI/180),m*Math.sin(d*Math.PI/180)),csqrt=a=>pol(Math.sqrt(mag(a)),ang(a)/2),
+ccosh=a=>C(Math.cosh(a.r)*Math.cos(a.i),Math.sinh(a.r)*Math.sin(a.i)),csinh=a=>C(Math.sinh(a.r)*Math.cos(a.i),Math.cosh(a.r)*Math.sin(a.i)),
+ps=(a,d=3)=>`${fx(mag(a),d)} ∠ ${fx(ang(a),2)}°`;
+function card(root,title,hint,wide){const c=$('section',{class:'card'+(wide?' wide':'')},$('h3',{},title),hint?$('p',{class:'sub',html:hint}):null);root.append(c);return c}
+let uid=0;
+/* generic live calculator */
+function calc(root,o){const c=card(root,o.title,o.hint,o.wide),inputs={},fields=$('div',{class:'fields'}),out=$('div',{class:'out','aria-live':'polite'}),viz=$('div',{class:'viz'});
+ if(o.formula)c.append(...o.formula.map(f=>$('div',{class:'f'},f)));
+ for(const f of o.fields){let i;const id='i'+(uid++);
+  if(f.options){i=$('select',{id});f.options.forEach(([v,t])=>i.append($('option',{value:v},t)))}
+  else i=$('input',{id,type:f.range?'range':'number',step:f.step||'any',...(f.min!=null?{min:f.min}:{}),...(f.max!=null?{max:f.max}:{})});
+  i.value=f.value;inputs[f.id]=i;const val=f.range?$('b',{},String(f.value)):null;
+  i.oninput=()=>{if(val)val.textContent=i.value;run()};
+  fields.append($('label',{for:id},$('span',{},f.label+' ',val),i))}
+ if(o.presets){const p=$('div',{class:'chips'});o.presets.forEach(([n,v])=>p.append($('button',{type:'button',onclick:()=>{for(const k in v){inputs[k].value=v[k];const b=inputs[k].parentNode.querySelector('b');if(b)b.textContent=v[k]}run()}},n)));c.append(p)}
+ c.append(fields,out,viz);
+ function run(){const v={};let bad=false;for(const f of o.fields){const raw=inputs[f.id].value;v[f.id]=f.options&&isNaN(+raw)?raw:+raw;if(raw===''||(!f.options&&!Number.isFinite(+raw)))bad=true}
+  out.textContent='';viz.innerHTML='';
+  let r;if(!bad)r=o.run(v);
+  if(!r||r.error){out.append($('p',{},r?r.error:'اكتب رقم في كل خانة.'));return}
+  r.rows.forEach(([n,val])=>out.append($('div',{class:'row'},$('span',{},n),$('b',{},String(val)))));
+  if(r.note)out.append($('p',{class:'sub'},r.note));if(r.viz)viz.innerHTML=r.viz}
+ run();return c}
+/* explorer: chips -> detail */
+function explore(root,title,hint,items,wide){const c=card(root,title,hint,wide),chips=$('div',{class:'chips'}),d=$('div',{class:'detail'});
+ items.forEach(([n,html],k)=>{const b=$('button',{type:'button',onclick:()=>{[...chips.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');d.innerHTML=html}},n);chips.append(b);if(!k)b.click()});c.append(chips,d);return c}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* quiz: [question, correct, [wrong...], why] */
+function quiz(root,id,qs){const c=card(root,'اختبر نفسك (MCQ)',null,true),score=$('p',{class:'score'}),body=$('div');c.append(score,body);
+ function build(){body.textContent='';let done=0,ok=0;const best=store.get('best'+id,null);
+  const upd=()=>score.textContent=`النتيجة: ${ok} / ${qs.length}`+(done<qs.length?` · جاوبت ${done}`:' · خلصت 👏')+(best!=null?` · أحسن نتيجة قبل كده: ${best}`:'');upd();
+  qs.forEach(([q,right,wrong,why],n)=>{const box=$('div',{class:'q'},$('p',{dir:'auto'},`${n+1}. ${q}`)),opts=$('div',{class:'opts'}),w=$('div',{class:'why',dir:'rtl'});w.hidden=true;w.textContent=why;
+   shuffle([right,...wrong]).forEach(t=>{const b=$('button',{type:'button',dir:'auto'},t);b.onclick=()=>{if(box.dataset.done)return;box.dataset.done=1;done++;
+     if(t===right){ok++;b.classList.add('right');b.textContent='✓ '+t}else{b.classList.add('wrong');b.textContent='✗ '+t;[...opts.children].forEach(x=>{if(x.textContent===right){x.classList.add('right');x.textContent='✓ '+right}})}
+     w.hidden=false;upd();if(done===qs.length)store.set('best'+id,Math.max(ok,store.get('best'+id,0)))};opts.append(b)});
+   box.append(opts,w);body.append(box)});
+  body.append($('button',{type:'button',onclick:build},'إعادة الاختبار'))}
+ build()}
+L.push({title:'منظومة القوى والأحمال',en:'Power plants, voltage levels, load characteristics',from:1,to:26,build(g){
+explore(g,'رحلة الكهرباء من المحطة لحد البيت','دوس على كل مرحلة بالترتيب.',[
+['1. Generation','<b>التوليد: 11 – 21 kV</b><br>الجهد اللي بيطلع من المولد في محطة التوليد.'],
+['2. Step-up','<b>رفع الجهد: 132 / 220 / 400 kV</b><br>بنرفع الجهد عشان ننقل القدرة لمسافات طويلة.'],
+['3. Subtransmission','<b>132 kV أو 33 kV</b><br>بتوصل الـ grid بمراكز الأحمال (المدن) وتنتهي عند محطة 33 kV.'],
+['4. 33 kV substation','<b>33 kV → 11 kV</b><br>محطة المحولات بتنزّل الجهد وتوزعه على feeders بجهد 11 kV.'],
+['5. 11 kV feeder','<b>طول المغذي</b><br>في المدن لحد 3 km، وفي الريف لحد 20 km.'],
+['6. Consumer','<b>11 kV → 400 V</b><br>مغذي الـ 400 V الأفضل ميزيدش عن 0.5 – 1 km، عشان الجهد ميقلش عند المستهلك.']],true);
+explore(g,'أنواع محطات التوليد','اختار المحطة وتابع مسار الطاقة.',[
+['Steam','<b>Steam plant</b><br>وقود وهوا → Boiler → بخار → Turbine → Generator. البخار بيتكثف في الـ Condenser، والـ Cooling tower بتبرد المية، والـ Feedwater pump بترجعها للغلاية.'],
+['Gas turbine','<b>Gas turbine</b><br>هوا → Filter → Compressor → Regenerator → Combustion chamber → Gas turbine → Alternator. وفيه Starting motor للبدء.'],
+['Combined cycle','<b>Combined cycle</b><br>عادم التوربينة الغازية بيسخن Boiler، والبخار بيشغل Steam turbine ومولد تاني. يعني كهربا أكتر من نفس الوقود.'],
+['Hydro','<b>Hydro</b> (سلايدات محاضرة 2)<br>Reservoir → Dam → المية تنزل بالـ Head → Turbine → Generator.'],
+['Nuclear','<b>Nuclear</b> (سلايدات محاضرة 2)<br>المفاعل بيسخن سائل → مبادل حراري → بخار → توربينة → مولد → مكثف.'],
+['Wind','<b>Wind</b><br>Turbine → Drive train → Induction generator، ومعاه AC/DC/AC converter و Pitch angle control → Grid.'],
+['Solar PV','<b>PV</b><br>الفوتونات بتحرك electrons و holes عند الـ p-n junction. بعدها DC/DC و DC/AC converter، ومعاه MPPT و PWM → Transformer → Grid.'],
+['Tidal','<b>Tidal</b><br>توربينات تحت المية بتتحرك بتيارات المد والجزر.']]);
+const D={d:['Domestic',[[0,60],[2,50],[4,50],[6,60],[8,66],[10,62],[12,60],[14,70],[16,76],[18,86],[20,99],[21,100],[22,94],[23,70],[24,60]]],
+c:['Commercial',[[0,49],[2,46],[5,46],[7,65],[8,92],[9,100],[11,98],[13,88],[15,80],[16,70],[17,62],[19,70],[20,66],[22,55],[24,42]]],
+i:['Industrial',[[0,48],[1,50],[5,50],[7,85],[8,95],[11,99],[13,96],[15,92],[17,80],[18,70],[19,55],[20,46],[22,45],[24,47]]]};
+const at=(p,h)=>{for(let k=1;k<p.length;k++)if(h<=p[k][0]){const[a,b]=p[k-1],[c,d]=p[k];return b+(d-b)*(h-a)/(c-a)}return p[p.length-1][1]};
+calc(g,{title:'منحنى الحمل اليومي (Daily Load Curve)',hint:'حرّك الساعة وشوف كل نوع حمل. القيم تقريبية متقاسة من رسم الـ P في السلايد.',fields:[{id:'h',label:'الساعة',value:20,min:0,max:24,step:1,range:1}],
+run({h}){const X=t=>40+t*22,Y=p=>200-(p-30)*2.4,cols=['var(--accent)','var(--teal)','var(--muted)'];let s='<svg viewBox="0 0 590 240">';
+for(const p of[40,60,80,100])s+=`<line x1="40" x2="568" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)"/><text x="6" y="${Y(p)+4}">${p}%</text>`;
+for(let t=0;t<=24;t+=4)s+=`<text x="${X(t)-5}" y="218">${t}</text>`;
+Object.values(D).forEach(([n,p],k)=>{s+=`<polyline fill="none" stroke="${cols[k]}" stroke-width="2.5" points="${p.map(([a,b])=>X(a)+','+Y(b)).join(' ')}"/><circle cx="${X(h)}" cy="${Y(at(p,h))}" r="5" fill="${cols[k]}"/><rect x="${50+k*170}" y="226" width="14" height="6" fill="${cols[k]}"/><text x="${70+k*170}" y="234">${n}</text>`});
+s+=`<line x1="${X(h)}" x2="${X(h)}" y1="10" y2="200" stroke="var(--ink)" stroke-dasharray="4"/></svg>`;
+return{rows:Object.values(D).map(([n,p])=>[n+' (% of peak)','≈ '+fx(at(p,h),0)+' %']),viz:s}}});
+quiz(g,1,[
+['Electric power is normally generated at:','11 – 21 kV',['400 V','33 – 66 kV','220 – 400 kV'],'التوليد بيكون على 11–21 kV وبعدين بنرفع الجهد.'],
+['ليه بنرفع الجهد قبل النقل لمسافات طويلة؟','عشان ننقل القدرة بتيار أقل وفقد أقل',['عشان نزود التردد','عشان نقلل العزل المطلوب','عشان نحول AC إلى DC'],'لنفس القدرة، جهد أعلى يعني تيار أقل، والفقد I²R بيقل.'],
+['A 400 V feeder should normally be restricted to:','0.5 – 1.0 km',['3 – 5 km','10 km','20 km'],'المغذي الطويل بيعمل جهد منخفض عند المستهلك.'],
+['أقصى طول تقريبي لمغذي 11 kV في الريف:','20 km',['3 km','1 km','200 km'],'في المدن لحد 3 km، وفي الريف لحد 20 km.'],
+['أنهي حمل الـ peak بتاعه بالليل (حوالي 20–21)؟','Domestic load',['Industrial load','Commercial load','كلهم الصبح'],'الإنارة والأجهزة المنزلية بتبقى في أقصاها بالليل.'],
+['Heavy industries require loads of more than:','500 kW',['25 kW','50 kW','5 kW'],'السلايد: small لحد 25 kW، medium من 25 لـ 100، heavy أكتر من 500 kW.'],
+['وظيفة الـ Regenerator في محطة الغاز:','تسخين الهوا المضغوط بحرارة غازات العادم',['تكثيف البخار','تبريد المولد','تنقية الهوا'],'بيستغل حرارة العادم قبل غرفة الاحتراق.'],
+['In a combined-cycle plant, the steam is produced using:','Gas turbine exhaust heat',['Solar panels','A tidal turbine','The AVR'],'العادم السخن هو مصدر حرارة الـ boiler.'],
+['MPPT in a PV system is part of the:','Control unit',['Transformer','Grid','Output filter'],'الـ MPPT بيدي Vref للـ PWM controller.']]);
+}});
+const inductanceSvg=(pts,labels)=>{let s='<svg viewBox="0 0 360 190">';labels.forEach(([a,b,t])=>{const[x1,y1]=pts[a],[x2,y2]=pts[b];s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--muted)" stroke-dasharray="5"/><text x="${(x1+x2)/2-18}" y="${(y1+y2)/2-5}">${t}</text>`});pts.forEach(([x,y],k)=>s+=`<circle cx="${x}" cy="${y}" r="14" fill="var(--accent)"/><text x="${x-4}" y="${y+30}">${'abc'[k]}</text>`);return s+'</svg>'};
+L.push({title:'بارامترات الخط والـ Inductance',en:'R, L, C, G · skin & proximity effects · inductance',from:27,to:60,build(g){
+explore(g,'التلات تأثيرات والبارامترات','اختار المفهوم.',[
+['R, L, C, G','<b>R و L</b> توصيل series. <b>C و G</b> توصيل shunt. موزعين بانتظام على طول الخط وبيتقاسوا لكل km. الـ <b>G</b> سببها التسريب على العوازل وبتتهمل في خطوط النقل.'],
+['Skin effect','في الـ AC التيار بيتزاحم ناحية <b>سطح</b> الموصل، فالمقاومة بتزيد. بيزيد مع التردد وقطر السلك.'],
+['Proximity effect','التيار في موصل مجاور بيغير توزيع التيار. بيعتمد على حجم الموصل، التردد، المقاومية، النفاذية، والمسافة بين الموصلات.'],
+['ليه مش في DC؟','في الـ DC التردد صفر، فمفيش مجال متغير يعيد توزيع التيار. التيار بيتوزع بانتظام (إجابة سؤال السلايد 19).'],
+['ACSR','Steel-cored aluminium: قلب صلب للمتانة الميكانيكية وحواليه ألومنيوم للتوصيل.']],true);
+calc(g,{title:'حاسبة المقاومة والحرارة',formula:['R = ρL / A','R2 = R1 [1 + α (t2 − t1)]'],hint:'قيم ρ و α هنا قيم قياسية للمادة عند 20°C.',fields:[{id:'m',label:'المادة',value:'al',options:[['al','Aluminium'],['cu','Copper']]},{id:'l',label:'الطول L (km)',value:1},{id:'a',label:'المقطع A (mm²)',value:95},{id:'t',label:'الحرارة t2 (°C)',value:70}],
+run({m,l,a,t}){if(a<=0)return{error:'المقطع لازم يكون أكبر من صفر.'};const[r,al]=m==='cu'?[1.724e-8,.00393]:[2.826e-8,.00403];const R1=r*l*1000/(a*1e-6),R2=R1*(1+al*(t-20));return{rows:[['R عند 20°C',fx(R1,4)+' Ω'],['R عند t2',fx(R2,4)+' Ω'],['الزيادة',fx((R2/R1-1)*100,1)+' %']]}}});
+calc(g,{title:'شوف الـ Skin effect بعينك',hint:'إضافة للتوضيح (قانون الـ skin depth مش في السلايدات). اللون الغامق = المنطقة اللي فيها أغلب التيار في موصل نحاس.',fields:[{id:'f',label:'التردد f (Hz)',value:50,min:0,max:5000,step:50,range:1},{id:'r',label:'نصف القطر (mm)',value:15,min:2,max:30,step:1,range:1}],
+run({f,r}){const d=f?Math.sqrt(1.724e-8/(Math.PI*f*4e-7*Math.PI))*1000:Infinity,R=80,inner=Math.max(0,1-d/r)*R;return{rows:[['Skin depth δ',f?fx(d,2)+' mm':'∞ (DC: توزيع منتظم)']],viz:`<svg viewBox="0 0 360 180" style="max-height:180px"><circle cx="180" cy="90" r="${R}" fill="var(--accent)"/><circle cx="180" cy="90" r="${inner}" fill="var(--surface)" opacity=".85"/></svg>`}}});
+calc(g,{title:'Inductance: single-phase two-wire',formula:["r' = 0.7788 r","L loop = 0.4 ln(D / r')  mH/km"],fields:[{id:'D',label:'D (m)',value:2},{id:'r',label:'r (cm)',value:1.2}],presets:[['Example 2.1',{D:2,r:1.2}],['Example 2.2',{D:3.5,r:.75}]],
+run({D,r}){const rp=.7788*r/100;if(!(rp>0&&D>rp))return{error:'لازم D أكبر من نصف القطر.'};const l=.2*Math.log(D/rp);return{rows:[["r'",fx(rp*100,4)+' cm'],['L لكل موصل',fx(l)+' mH/km'],['L loop (رايح جاي)',fx(2*l)+' mH/km']]}}});
+calc(g,{title:'Three-phase: symmetrical spacing',formula:["L per phase = 0.2 ln(D / r')  mH/km"],fields:[{id:'D',label:'D (m)',value:1.5},{id:'d',label:'القطر d (cm)',value:1.2}],presets:[['Example 2.7',{D:1.5,d:1.2}]],
+run({D,d}){const rp=.7788*d/200;if(!(rp>0&&D>rp))return{error:'راجع القيم.'};return{rows:[["r'",fx(rp*100,4)+' cm'],['L per phase',fx(.2*Math.log(D/rp))+' mH/km']],viz:inductanceSvg([[100,150],[260,150],[180,25]],[[0,1,D+' m'],[1,2,D+' m'],[2,0,D+' m']])}}});
+calc(g,{title:'Conductor bundle (self GMD)',wide:true,formula:["2: Dsb = √(r'd)     3: Dsb = ∛(r'd²)     4: Dsb = 1.09 ∜(r'd³)"],hint:'شوف إزاي الـ bundling بيقلل الـ inductance.',fields:[{id:'n',label:'عدد الموصلات في الحزمة',value:2,options:[[1,'1'],[2,'2'],[3,'3'],[4,'4']]},{id:'r',label:'r (cm)',value:1},{id:'s',label:'المسافة داخل الحزمة d (cm)',value:30},{id:'D',label:'المسافة بين الفازات D (m)',value:7}],
+run({n,r,s,D}){const rp=.7788*r,G=n==1?rp:n==2?Math.sqrt(rp*s):n==3?Math.cbrt(rp*s*s):1.09*Math.pow(rp*s**3,.25);if(!(G>0&&D*100>G))return{error:'راجع القيم.'};const l=.2*Math.log(D*100/G),l1=.2*Math.log(D*100/rp);return{rows:[['Self GMD',fx(G)+' cm'],['L per phase',fx(l)+' mH/km'],['التوفير عن موصل واحد',fx((1-l/l1)*100,1)+' %']]}}});
+quiz(g,2,[
+['Which parameters are series parameters?','R and L',['C and G','R and C','L and G'],'R و L توالي، C و G توازي.'],
+['Which parameter is neglected in power transmission lines?','Conductance G',['Resistance R','Inductance L','Capacitance C'],'التسريب على العوازل صغير جدًا في الظروف العادية.'],
+['صفة مش مطلوبة في مادة الموصل:','High specific gravity',['High tensile strength','Low resistivity','Low cost'],'المطلوب كثافة قليلة عشان الوزن يبقى خفيف.'],
+['Skin effect increases with:','Increase in frequency',['Decrease in diameter','DC supply','Zero current'],'بيزيد مع التردد وقطر السلك.'],
+["The effective radius r' equals:",'0.7788 r',['1.287 r','0.5 r','r'],"r' = r·e^(−1/4) وبتحسب الـ internal flux."],
+['L internal of a conductor equals:','0.5 × 10⁻⁷ H/m',['2 × 10⁻⁷ H/m','4π × 10⁻⁷ H/m','0.2 H/m'],'قيمة ثابتة مش بتعتمد على نصف القطر.'],
+['لو زودنا المسافة D بين الموصلين، الـ inductance:','بتزيد',['بتقل','ثابتة','بتبقى صفر'],'L تتناسب مع ln(D/r′).'],
+['Bundled conductors mainly:','Increase self GMD and reduce L',['Reduce self GMD','Increase L','Increase skin effect'],'Ds أكبر يعني ln(Dm/Ds) أصغر.']]);
+}});
+L.push({title:'Transposition والـ Capacitance',en:'Spirality, transposition, capacitance, earth effect',from:61,to:88,notes:{67:'الناتج 1.406×10⁻⁶ H/m معناه 1.406 mH/km، مش mH/m.',79:'في التعويض مكتوب 527.85. الصح 627.85، والناتج 8.255 nF/km صحيح.',86:'تاني سطر مكتوب H2 المقصود بيه H3 (المسافة بين a و c′).'},build(g){
+const t=card(g,'Transposition: الموصلات بتبدل أماكنها','دوس على كل تلت من طول الخط (barrel).',true),v=$('div',{class:'viz'}),ch=$('div',{class:'chips'});
+const P=[['a','b','c'],['c','a','b'],['b','c','a']];
+P.forEach((p,k)=>{const b=$('button',{type:'button',onclick:()=>{[...ch.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');v.innerHTML=inductanceSvg([[100,150],[260,150],[180,25]],[[0,1,'D12'],[1,2,'D23'],[2,0,'D31']]).replace(/>([abc])<\/text>/g,(m,l)=>'>'+p['abc'.indexOf(l)]+' (pos '+('abc'.indexOf(l)+1)+')</text>')}},'Position '+(k+1));ch.append(b);if(!k)setTimeout(()=>b.click())});
+t.append(ch,v,$('div',{class:'f'},'Deq = ∛(D12 · D23 · D31)'));
+calc(g,{title:'Inductance: transposed line',formula:["L = 0.2 ln(Deq / r')  mH/km"],fields:[{id:'a',label:'D12 (m)',value:3.5},{id:'b',label:'D23 (m)',value:3.5},{id:'c',label:'D31 (m)',value:7},{id:'r',label:'r (cm)',value:.5}],presets:[['مثال السلايد',{a:3.5,b:3.5,c:7,r:.5}]],
+run({a,b,c,r}){const q=Math.cbrt(a*b*c),rp=.7788*r/100;if(!(rp>0&&q>rp))return{error:'راجع القيم.'};return{rows:[['Deq',fx(q)+' m'],['L per phase',fx(.2*Math.log(q/rp))+' mH/km']]}}});
+calc(g,{title:'Single-phase: C و charging current',formula:['Cn = 10⁻⁹ / (18 ln(D/r))  F/m','Cab = Cn / 2        Ic = ω Cab V'],fields:[{id:'D',label:'D (m)',value:2.5},{id:'d',label:'القطر (mm)',value:12},{id:'l',label:'الطول (km)',value:30},{id:'V',label:'V (kV)',value:50},{id:'f',label:'f (Hz)',value:50}],presets:[['Example 2.21',{D:2.5,d:12,l:30,V:50,f:50}]],
+run({D,d,l,V,f}){const r=d/2000;if(!(r>0&&D>r))return{error:'راجع القيم.'};const cn=1e-9/(18*Math.log(D/r)),cab=cn/2,Ct=cab*l*1000;return{rows:[['Cn',fx(cn*1e12)+' pF/m'],['Cab',fx(cab*1e12)+' nF/km'],['C الكلية',fx(Ct*1e6,4)+' µF'],['Charging current',fx(2*Math.PI*f*Ct*V*1000)+' A']]}}});
+calc(g,{title:'Three-phase: C و charging current',formula:['C = 10⁻⁹ / (18 ln(Deq/r))  F/m','Ic = ω C Vph'],fields:[{id:'a',label:'Dab (m)',value:4.5},{id:'b',label:'Dbc (m)',value:5.5},{id:'c',label:'Dca (m)',value:10},{id:'d',label:'القطر (cm)',value:1.5},{id:'l',label:'الطول (km)',value:100},{id:'V',label:'V line (kV)',value:50},{id:'f',label:'f (Hz)',value:50}],presets:[['خط أفقي 50 kV',{a:4.5,b:5.5,c:10,d:1.5,l:100,V:50,f:50}],['مثلث 1.5/2/2.5',{a:1.5,b:2,c:2.5,d:1.2,l:100,V:50,f:50}]],
+run({a,b,c,d,l,V,f}){const q=Math.cbrt(a*b*c),r=d/200;if(!(r>0&&q>r))return{error:'راجع القيم.'};const k=1e-9/(18*Math.log(q/r)),Ct=k*l*1000;return{rows:[['Deq',fx(q)+' m'],['C per phase',fx(k*1e12)+' nF/km'],['C الكلية',fx(Ct*1e6,4)+' µF'],['Ic per phase',fx(2*Math.PI*f*Ct*V*1000/Math.sqrt(3),2)+' A']]}}});
+calc(g,{title:'تأثير الأرض على C (single-phase)',wide:true,formula:['Ca = 10⁻⁹ / (18 ln( D/r · 2h/√(4h² + D²) ))  F/m'],hint:'قلل الارتفاع h ولاحظ إن C بتزيد.',fields:[{id:'h',label:'الارتفاع h (m)',value:6,min:1,max:30,step:.5,range:1},{id:'D',label:'D (m)',value:3.5},{id:'d',label:'القطر (cm)',value:2}],presets:[['مثال السلايد',{h:6,D:3.5,d:2}]],
+run({h,D,d}){const r=d/200,x=D/r*2*h/Math.hypot(2*h,D);if(!(r>0&&x>1))return{error:'راجع القيم.'};const w=1e-9/(18*Math.log(x)),n=1e-9/(18*Math.log(D/r));return{rows:[['Ca بالأرض',fx(w*1e12)+' pF/m'],['Cab',fx(w*5e11)+' pF/m'],['Ca من غير الأرض',fx(n*1e12)+' pF/m'],['تأثير الأرض','+'+fx((w/n-1)*100,2)+' %']]}}});
+quiz(g,3,[
+['The purpose of transposition is to:','Balance the line parameters of the phases',['Increase corona','Reduce conductor weight','Increase frequency'],'كل موصل بياخد كل مكان تلت الطول، فالفازات تبقى متزنة.'],
+['A complete set of transposition is called:','A barrel',['A bundle','A span','A string'],'السلايد بيسميها barrel.'],
+['Deq for an unsymmetrical transposed line:','∛(D12 D23 D31)',['(D12+D23+D31)/3','√(D12 D23)','D12 D23 D31'],'متوسط هندسي مش حسابي.'],
+['Capacitance is defined as:','Charge per unit potential difference',['Flux linkage per ampere','Voltage per unit current','Power per unit voltage'],'C = Q / V.'],
+['العلاقة بين Cn و Cab في خط single-phase:','Cn = 2 Cab',['Cn = Cab / 2','Cn = Cab','Cn = 4 Cab'],'مكثفين line-to-neutral على التوالي.'],
+['تأثير الأرض على الـ capacitance:','بيزودها',['بيقللها','بيلغيها','مالوش أي تأثير نظريًا'],'الـ image charges بتقلل فرق الجهد لنفس الشحنة.'],
+['Charging current is leading or lagging?','Leading the voltage by 90°',['Lagging by 90°','In phase','Lagging by 45°'],'تيار مكثف: Ic = jωCV.'],
+['The spirality effect tends to:','Increase resistance and internal reactance',['Reduce both','Increase capacitance only','Cancel skin effect'],'وبيتهمل عند التردد العادي في الموصلات غير المغناطيسية.']]);
+}});
+/* shared two-port solver. m: short | end | T | pi */
+function line(v,m){const Z=C(v.r*v.l,v.x*v.l),Y=C(0,v.y*1e-6*v.l),one=C(1),h=mul(C(.5),mul(Y,Z)),q=mul(C(.25),mul(Y,Z));let A,B,Cc,D;
+ if(m==='short'){A=one;B=Z;Cc=C(0);D=one}else if(m==='end'){A=add(one,mul(Y,Z));B=Z;Cc=Y;D=one}
+ else if(m==='T'){A=D=add(one,h);B=mul(Z,add(one,q));Cc=Y}else if(m==='pi'){A=D=add(one,h);B=Z;Cc=mul(Y,add(one,q))}
+ else{const g=csqrt(mul(Z,Y)),zc=csqrt(div(Z,Y));A=D=ccosh(g);B=mul(zc,csinh(g));Cc=div(csinh(g),zc)}
+ const Vr=C(v.V*1000/Math.sqrt(3)),Im=v.P*1e6/(Math.sqrt(3)*v.V*1000*v.pf),Ir=pol(Im,(v.lead?1:-1)*Math.acos(v.pf)*180/Math.PI);
+ const Vs=add(mul(A,Vr),mul(B,Ir)),Is=add(mul(Cc,Vr),mul(D,Ir)),th=ang(Vs)-ang(Is),Ps=3*mag(Vs)*mag(Is)*Math.cos(th*Math.PI/180)/1e6;
+ return{A,B,C:Cc,D,Vr,Ir,Vs,Is,pfs:Math.cos(th*Math.PI/180),lead:th<0,Ps,eff:v.P/Ps*100,reg:(mag(Vs)/mag(A)-mag(Vr))/mag(Vr)*100}}
+const valid=v=>v.l>0&&v.V>0&&v.P>0&&v.pf>0&&v.pf<=1;
+const lineRows=s=>[['Vs (line-line)',fx(mag(s.Vs)*Math.sqrt(3)/1000,2)+' kV'],['Vs per phase',ps(C(s.Vs.r/1000,s.Vs.i/1000))+' kV'],['Is',ps(s.Is,2)+' A'],['Sending p.f.',fx(s.pfs)+(s.lead?' lead':' lag')],['Ps',fx(s.Ps,2)+' MW'],['Efficiency',fx(s.eff,2)+' %'],['Voltage regulation',fx(s.reg,2)+' %']];
+const lineFields=d=>[['l','الطول (km)'],['r','r (Ω/km)'],['x','x (Ω/km)'],['y','y (µS/km)'],['V','Vr line (kV)'],['P','Pr (MW, 3φ)'],['pf','p.f. at load']].map(([id,label])=>({id,label,value:d[id]}));
+const X32={m:'short',l:50,r:.15,x:.41783,y:0,V:220,P:320,pf:.8},X36={m:'end',l:160,r:.15,x:.6,y:8,V:66,P:15,pf:.8},X38={m:'T',l:250,r:.16,x:.4,y:3.656,V:220,P:50,pf:.9},X39={m:'pi',l:100,r:.3,x:.5,y:2.5,V:110,P:25,pf:.85};
+function phasor(s){const W=520,vr=mag(s.Vr),k=330/Math.max(vr,mag(s.Vs)),O=[40,170],pt=(p,sc)=>[O[0]+p.r*sc,O[1]-p.i*sc],ki=110/Math.max(mag(s.Is),mag(s.Ir));
+ const arr=(p,c,t)=>`<line x1="${O[0]}" y1="${O[1]}" x2="${p[0]}" y2="${p[1]}" stroke="${c}" stroke-width="3"/><circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${c}"/><text x="${p[0]+7}" y="${p[1]+4}">${t}</text>`;
+ return`<svg viewBox="0 0 ${W} 300">${arr(pt(s.Vr,k),'var(--muted)','Vr')}${arr(pt(s.Vs,k),'var(--accent)','Vs')}${arr(pt(s.Ir,ki),'var(--line)','Ir')}${arr(pt(s.Is,ki),'var(--teal)','Is')}</svg>`}
+L.push({title:'أداء الخطوط القصيرة والمتوسطة',en:'Short & medium lines · ABCD · efficiency & regulation',from:89,to:124,notes:{104:'آخر سطر: الشرط هو AD − BC = 1، مش AB − BC.',106:'المقصود A = 1 + YZ.',110:'معادلة جهد الإرسال الصح: Vs = Vc + (Z/2)·Is.',115:'Z/2 = 20 + j50 = 53.85∠68.2° Ω (زي ما استخدمت في الخطوة اللي بعدها).',118:'التعويض بالأرقام بيدي V′r = 139.41 kV مش 137.54، وبالتالي regulation ≈ 9.76% مش 8.23%. راجعها مع الدكتور.',123:'المثال متساب من غير حل. احسب L و C من الأبعاد الأول، وبعدين استخدم الحاسبة تحت.'},build(g){
+calc(g,{title:'محاكي خط النقل',wide:true,hint:'اختار مثال من السلايدات أو اكتب قيمك، وبدّل الموديل وقارن. y هي سماحية التوازي بالـ µS لكل km.',formula:['Vs = A·Vr + B·Ir        Is = C·Vr + D·Ir','Regulation = (|Vs|/|A| − |Vr|) / |Vr| × 100'],
+fields:[{id:'m',label:'الموديل',value:'short',options:[['short','Short'],['end','Load-end capacitance'],['T','Nominal-T'],['pi','Nominal-π']]},...lineFields(X32)],
+presets:[['Ex 3.2 (short)',X32],['Ex 3.6 (load-end C)',X36],['Ex 3.8 (T)',X38],['Ex 3.9 (π)',X39],['Ex 3.9 (T)',{...X39,m:'T'}]],
+run(v){if(!valid(v))return{error:'الطول والجهد والقدرة لازم يكونوا موجبين، و p.f. بين 0 و 1.'};const s=line(v,v.m);return{rows:[...lineRows(s),['A = D (أو A)',ps(s.A,4)],['B (Ω)',ps(s.B,3)],['C (S)',`${mag(s.C).toExponential(3)} ∠ ${fx(ang(s.C),2)}°`],['D',ps(s.D,4)]],viz:phasor(s),note:'Ex 3.2: الحمل 400 MVA عند 0.8 يعني 320 MW. الرسم: الجهود بمقياس والتيارات بمقياس تاني.'}}});
+explore(g,'تصنيف الخطوط','',[['Short','أقل من <b>80 km</b> وجهد لحد <b>20 kV</b>. الـ capacitance بتتهمل.<div class="f">A=1  B=Z  C=0  D=1</div>'],['Medium','من <b>100</b> لـ <b>250 km</b> وجهد من 20 لـ 100 kV.<div class="f">T:  A=D=1+YZ/2  B=Z(1+YZ/4)  C=Y<br>π:  A=D=1+YZ/2  B=Z  C=Y(1+YZ/4)</div>'],['Long','أكتر من <b>250 km</b> وجهد أعلى من 100 kV. البارامترات موزعة (محاضرة 5).']],true);
+quiz(g,4,[
+['Efficiency of a transmission line is:','Receiving-end power / sending-end power',['Sending / receiving power','Vr / Vs','Losses / sending power'],'η = Pr / Ps × 100.'],
+['A short transmission line neglects:','Shunt capacitance',['Resistance','Inductive reactance','Load current'],'تيار الشحن صغير جدًا.'],
+['For a short line, the ABCD constants are:','A = D = 1, B = Z, C = 0',['A = D = 0, B = Z, C = Y','A = Z, B = 1, C = 1, D = 0','A = D = 1+YZ/2, B = Z, C = Y'],'تيار الإرسال = تيار الاستقبال.'],
+['Condition for any passive network:','AD − BC = 1',['AB − CD = 1','AD + BC = 0','A + D = 1'],'شرط الـ reciprocity.'],
+['In the nominal-T method the capacitance is placed:','At the middle of the line',['Half at each end','All at the sending end','Is neglected'],'T: المكثف في النص ونص Z على كل جنب.'],
+['In the nominal-π method:','Y/2 is placed at each end',['Y is in the middle','Z/2 is placed at each end','Y is neglected'],'π: نص السماحية في كل طرف.'],
+['B constant in nominal-π equals:','Z',['Z(1+YZ/4)','Y','1+YZ/2'],'و C = Y(1+YZ/4).'],
+['لو الحمل lagging والـ p.f. اتحسّن (قرب من 1) لنفس القدرة، التيار:','بيقل',['بيزيد','ثابت','بيبقى صفر'],'I = P / (√3 V cosφ).']]);
+}});
+L.push({title:'الخطوط الطويلة والـ Corona',en:'Long lines · SIL · Ferranti · travelling waves · corona',from:125,to:170,notes:{140:'الطول 3×10⁶ m = 3000 km عند n = 1.',162:'نصف القطر r = 0.9 cm.',164:'خطأين: 96.71×√3 = 167.5 kV (مش 1167.5). وفي الـ general corona اتعوض بـ r=0.52 و D=244 وهما مش قيم المسألة. بقيم المسألة: Vv = 110.5 kV/phase = 191.4 kV (L-L). راجعها مع الدكتور.',165:'في معادلة الفقد هنا (Vph − 0.8Vd0)²، لكن حل Example 6.7 استخدم (Vph − Vd0)² وهي صيغة Peek المعروفة. اسأل الدكتور أنهي المطلوبة.'},build(g){
+calc(g,{title:'Long line (hyperbolic)',wide:true,formula:['Zc = √(z/y)    γ = √(zy)','Vs = Vr cosh γl + Ir Zc sinh γl     Is = (Vr/Zc) sinh γl + Ir cosh γl'],hint:'الحساب هنا بالقيمة الدقيقة للـ hyperbolic، والسلايد بيستخدم أول حدود المتسلسلة.',fields:lineFields({l:200,r:.15,x:.2,y:1.2,V:110,P:20,pf:.8}),presets:[['Example 4.1',{l:200,r:.15,x:.2,y:1.2,V:110,P:20,pf:.8}]],
+run(v){if(!valid(v)||!(v.y>0)||!(v.x>0||v.r>0))return{error:'القيم لازم تكون موجبة و y أكبر من صفر.'};const s=line(v,'long'),a=line(v,'pi');return{rows:[...lineRows(s),['A = cosh γl',ps(s.A,4)],['للمقارنة: Vs بموديل π',fx(mag(a.Vs)*Math.sqrt(3)/1000,2)+' kV']]}}});
+calc(g,{title:'Ferranti effect (no-load)',formula:['Vr / Vs = 1 / |cosh γl|'],hint:'زود الطول وشوف جهد الاستقبال بيعلى عن الإرسال.',fields:[{id:'l',label:'الطول (km)',value:300,min:0,max:1000,step:25,range:1},{id:'x',label:'x (Ω/km)',value:.4},{id:'y',label:'y (µS/km)',value:2.8},{id:'r',label:'r (Ω/km)',value:.05}],
+run({l,x,y,r}){const ratio=k=>1/mag(ccosh(csqrt(mul(C(r*k,x*k),C(0,y*1e-6*k)))));const R=ratio(l),top=Math.max(1.2,ratio(1000)),Y=v=>160-(v-1)/(top-1)*140,X=k=>45+k*.3;let p='';for(let k=0;k<=1000;k+=20)p+=X(k)+','+Y(ratio(k))+' ';return{rows:[['Vr / Vs',fx(R,4)],['ارتفاع الجهد',fx((R-1)*100,2)+' %']],viz:`<svg viewBox="0 0 360 190"><line x1="45" x2="345" y1="160" y2="160" stroke="var(--line)"/><text x="4" y="164">1.00</text><text x="4" y="24">${fx(top,2)}</text><text x="40" y="180">0</text><text x="310" y="180">1000km</text><polyline points="${p}" fill="none" stroke="var(--accent)" stroke-width="2.5"/><circle cx="${X(l)}" cy="${Y(R)}" r="5" fill="var(--teal)"/></svg>`}}});
+calc(g,{title:'Surge impedance loading (SIL)',formula:['SIL = V²(L-L) / Zc   MW'],fields:[{id:'V',label:'V line (kV)',value:220},{id:'Z',label:'Zc (Ω)',value:400}],presets:[['Overhead 400 Ω',{Z:400}],['Cable 40 Ω',{Z:40}]],run:({V,Z})=>Z>0?{rows:[['SIL',fx(V*V/Z,2)+' MW']]}:{error:'Zc لازم موجبة.'}});
+calc(g,{title:'Cable: Zc وسرعة الموجة',formula:['L = 2×10⁻⁷ ln(R/r)    C = εr×10⁻⁹ / (18 ln(R/r))','Zc = √(L/C)    v = 1/√(LC)'],fields:[{id:'r',label:'r conductor (cm)',value:.75},{id:'R',label:'R sheath (cm)',value:2.5},{id:'e',label:'εr',value:4}],presets:[['Example 5.1',{r:.75,R:2.5,e:4}]],
+run({r,R,e}){if(!(r>0&&R>r&&e>0))return{error:'لازم R أكبر من r.'};const k=Math.log(R/r),Lc=2e-7*k,Cc=e*1e-9/(18*k);return{rows:[['L',fx(Lc*1e7)+' ×10⁻⁷ H/m'],['C',fx(Cc*1e9,4)+' nF/m'],['Zc',fx(Math.sqrt(Lc/Cc),2)+' Ω'],['v',fx(1/Math.sqrt(Lc*Cc)/1e8)+' ×10⁸ m/s']]}}});
+const E61={D:2.5,r:1,d:.96,m:.94,g:21.21,V:220,mv:.8},E62={D:1.5,r:1.2,d:.9673,m:.85,g:21.1,V:220,mv:.8},E66={D:2.5,r:.9,d:.98,m:.85,g:21.1,V:220,mv:.7},E67={D:2,r:1.5,d:.95,m:.83,g:21.2,V:220,mv:.8};
+calc(g,{title:'حاسبة الـ Corona',wide:true,formula:['δ = 3.92 b / (273 + t)     Vd0 = g0 m0 δ r ln(D/r)  kV/phase','Vv = g0 mv δ r (1 + 0.3/√(δr)) ln(D/r)','P = (244/δ)(f+25) √(r/D) (Vph − Vd0)² ×10⁻⁵  kW/km/phase'],hint:'غيّر القطر أو المسافة وشوف إزاي الكورونا بتقل. الفقد محسوب بصيغة Example 6.7 عند 50 Hz.',fields:[{id:'D',label:'D (m)',value:2},{id:'r',label:'r (cm)',value:1.5},{id:'d',label:'δ',value:.95},{id:'m',label:'m0',value:.83},{id:'mv',label:'mv',value:.8},{id:'g',label:'g0 (kV/cm rms)',value:21.2},{id:'V',label:'V line (kV)',value:220}],presets:[['Ex 6.1',E61],['Ex 6.2',E62],['Ex 6.6 local',E66],['Ex 6.6 general',{...E66,mv:.8}],['Ex 6.7',E67]],
+run({D,r,d,m,mv,g:g0,V}){if(!(r>0&&d>0&&D*100>r))return{error:'راجع القيم.'};const k=Math.log(D*100/r),Vd=g0*m*d*r*k,Vv=g0*mv*d*r*(1+.3/Math.sqrt(d*r))*k,Vp=V/Math.sqrt(3),P=Vp>Vd?244/d*75*Math.sqrt(r/(D*100))*(Vp-Vd)**2*1e-5:0;return{rows:[['Vd0',`${fx(Vd,2)} kV/ph · ${fx(Vd*Math.sqrt(3),2)} kV L-L`],['Vv',`${fx(Vv,2)} kV/ph · ${fx(Vv*Math.sqrt(3),2)} kV L-L`],['Corona loss (3 phases)',fx(3*P,4)+' kW/km'],['الحالة',Vp>Vv?'كورونا ظاهرة':Vp>Vd?'فيه ionization':'مفيش كورونا']],note:'الأمثلة اللي مفيهاش جهد خط (6.1, 6.2, 6.6) فقدها هنا محسوب على 220 kV افتراضي. Ex 6.7 في السلايد قرّب Vph لـ 127 kV، فالناتج هنا مختلف في الكسور.'}}});
+calc(g,{title:'δ: معامل كثافة الهوا',formula:['δ = 3.92 b / (273 + t)'],fields:[{id:'b',label:'b (cm Hg)',value:76},{id:'t',label:'t (°C)',value:35}],run:({b,t})=>({rows:[['δ',fx(3.92*b/(273+t),4)]]})});
+explore(g,'طرق تقليل فقد الكورونا والظواهر','',[['Large diameter','قطر أكبر → Vd0 أعلى → كورونا أقل.'],['Bundled conductors','الحزمة بتزود نصف القطر المكافئ وبتقلل شدة المجال على السطح.'],['Tuned line','لما |Vs|=|Vr| و |Is|=|Ir|. الأطوال 3000، 6000 km وده غير عملي، عشان كده بنقسم الخط 250–300 km ونعمل compensation.'],['Travelling wave','صاعقة أو switching مفاجئ بيعمل موجة بتمشي على الخط بسرعة قريبة من سرعة الضوء. T1 زمن الوصول للقمة و T2 زمن النزول لـ 50%.']]);
+quiz(g,5,[
+['Long line parameters are:','Uniformly distributed along the line',['Lumped at the middle','Lumped at the ends','Neglected'],'عشان كده بنستخدم معادلات hyperbolic.'],
+['Surge impedance Zc equals:','√(z/y)',['√(zy)','z·y','y/z'],'و γ = √(zy).'],
+['Approximate surge impedance of overhead lines:','400 Ω',['40 Ω','4000 Ω','4 Ω'],'الكابلات حوالي 40 Ω.'],
+['The Ferranti effect occurs at:','No load or light load',['Full load','Short circuit','DC supply only'],'تيار الشحن على الـ inductance بيرفع Vr.'],
+['The minimum voltage at which ionization takes place:','Critical disruptive voltage',['Visual critical voltage','Surge voltage','Breakdown of insulator'],'الـ visual هو اللي الكورونا تبان عنده.'],
+['Dielectric strength of air at NTP (rms):','21.21 kV/cm',['30 kV/cm','3 kV/cm','100 kV/cm'],'30 kV/cm هي قيمة الـ peak.'],
+['When temperature increases (same pressure), δ:','Decreases and corona starts at lower voltage',['Increases','Stays constant','Becomes zero'],'δ = 3.92b/(273+t).'],
+['Which reduces corona loss?','Bundled conductors',['Smaller diameter','Rough conductor surface','Reducing spacing'],'قطر مكافئ أكبر.'],
+['Peterson’s formula is used when Vph/Vd0 is:','Less than 1.8',['More than 5','Exactly zero','More than 10'],'من السلايد: لما الفقد قليل والنسبة أقل من 1.8.']]);
+}});
+L.push({title:'التصميم الميكانيكي والـ Sag',en:'Supports, sag, ice & wind loading, unequal levels',from:171,to:198,notes:{185:'السلايد كاتب كثافة التلج 915 kg/m³، والمثال استخدم 913.5.',192:'D = 3.27 m هو الـ deflected sag في المستوى المايل، و D′ = 2.58 m هو الـ vertical sag.',197:'الخطوة الوسطى: 325 − 35.44 = 289.56 m (مكتوب 44.296، والناتج النهائي صحيح).'},build(g){
+calc(g,{title:'Sag: دعامات في نفس المستوى',wide:true,formula:['D = w L² / (8T)      T = ultimate strength / safety factor'],hint:'غيّر الـ span والشد وشوف السلك بيرخي إزاي. الرخو في الرسم مكبّر للتوضيح.',fields:[{id:'L',label:'Span L (m)',value:220,min:50,max:600,step:10,range:1},{id:'w',label:'w (kg/km)',value:804},{id:'U',label:'Ultimate strength (kg)',value:5758},{id:'S',label:'Safety factor',value:2,min:1,max:5,step:.5,range:1}],presets:[['مثال السلايد',{L:220,w:804,U:5758,S:2}]],
+run({L:l,w,U,S}){const T=U/S;if(!(T>0&&w>0))return{error:'راجع القيم.'};const D=w/1000*l*l/(8*T),W=80+l*.8,x0=300-W/2,x1=300+W/2,dp=Math.min(110,D*14);return{rows:[['T',fx(T,1)+' kg'],['Max sag D',fx(D,3)+' m']],viz:`<svg viewBox="0 0 600 200"><path d="M${x0} 30V185M${x1} 30V185M0 185H600" stroke="var(--muted)" stroke-width="3" fill="none"/><path d="M${x0} 40Q300 ${40+2*dp} ${x1} 40" stroke="var(--accent)" stroke-width="3" fill="none"/><path d="M${x0} 40H${x1}M300 40V${40+dp}" stroke="var(--teal)" stroke-dasharray="5" fill="none"/><text x="308" y="${40+dp/2+4}">D=${fx(D,2)}m</text><text x="270" y="198">L=${l}m</text></svg>`}}});
+calc(g,{title:'تأثير التلج والريح',wide:true,formula:['wi = ρ π t (d + t)     ww = p (d + 2t)     wr = √((wc + wi)² + ww²)','D = wr L² / (8T)      D vertical = D cos θ'],fields:[{id:'L',label:'Span (m)',value:160},{id:'d',label:'d (mm)',value:12},{id:'t',label:'سمك التلج t (mm)',value:9.53},{id:'p',label:'ضغط الريح (kg/m²)',value:40},{id:'ri',label:'ρ ice (kg/m³)',value:913.5},{id:'rc',label:'ρ conductor (g/cm³)',value:8.9},{id:'bs',label:'Breaking stress (kg/mm²)',value:35},{id:'S',label:'Safety factor',value:2}],presets:[['مثال النحاس',{L:160,d:12,t:9.53,p:40,ri:913.5,rc:8.9,bs:35,S:2}],['من غير تلج وريح',{t:0,p:0}]],
+run(v){const d=v.d/1000,t=v.t/1000,A=Math.PI*v.d*v.d/4,T=v.bs*A/v.S;if(!(T>0&&d>0))return{error:'راجع القيم.'};const wc=v.rc*1000*Math.PI*d*d/4,wi=v.ri*Math.PI*t*(d+t),ww=v.p*(d+2*t),wr=Math.hypot(wc+wi,ww),D=wr*v.L**2/(8*T),th=Math.atan2(ww,wc+wi),k=140/Math.max(wr,.1),x=80+ww*k,y=20+(wc+wi)*k;return{rows:[['T',fx(T,1)+' kg'],['wc',fx(wc)+' kg/m'],['wi',fx(wi,4)+' kg/m'],['ww',fx(ww,4)+' kg/m'],['wr',fx(wr,4)+' kg/m'],['θ',fx(th*180/Math.PI,2)+'°'],['Deflected sag',fx(D,2)+' m'],['Vertical sag',fx(D*Math.cos(th),2)+' m']],viz:`<svg viewBox="0 0 360 190"><path d="M80 20V${y}" stroke="var(--teal)" stroke-width="3"/><path d="M80 20H${x}" stroke="var(--muted)" stroke-width="3"/><path d="M80 20L${x} ${y}" stroke="var(--accent)" stroke-width="3"/><text x="10" y="${(y+20)/2}">wc+wi</text><text x="${(80+x)/2}" y="14">ww</text><text x="${x+8}" y="${y}">wr</text></svg>`}}});
+calc(g,{title:'دعامات في مستويين مختلفين',wide:true,formula:['x1 = L/2 − T·h / (wr·L)      D = wr x1² / (2T)'],hint:'x1 هي بُعد أوطى نقطة عن الدعامة الواطية.',fields:[{id:'L',label:'Span (m)',value:650},{id:'h',label:'فرق المنسوب h (m)',value:20,min:0,max:60,step:1,range:1},{id:'wc',label:'wc (kg/m)',value:2},{id:'wi',label:'wi (kg/m)',value:1},{id:'ww',label:'ww (kg/m)',value:1.75},{id:'U',label:'Ultimate (kg)',value:20000},{id:'S',label:'Safety factor',value:5}],presets:[['مثال السلايد',{L:650,h:20,wc:2,wi:1,ww:1.75,U:20000,S:5}]],
+run(v){const T=v.U/v.S,wr=Math.hypot(v.wc+v.wi,v.ww);if(!(T>0&&wr>0&&v.L>0))return{error:'راجع القيم.'};const x1=v.L/2-T*v.h/(wr*v.L),D=wr*x1*x1/(2*T),Dv=(v.wc+v.wi)*x1*x1/(2*T),px=40+Math.max(0,x1)/v.L*520;return{rows:[['wr',fx(wr)+' kg/m'],['x1',fx(x1,2)+' m'],['x2 = L − x1',fx(v.L-x1,2)+' m'],['Sag D (من الدعامة الواطية)',fx(D,2)+' m'],['Vertical sag',fx(Dv,2)+' m']],note:x1<0?'x1 سالبة: أوطى نقطة برا الـ span، والدعامة الواطية بتتعرض لشد لفوق (uplift).':'',viz:x1<0?'':`<svg viewBox="0 0 600 190"><path d="M40 90V180M560 ${90-v.h*1.2}V180M0 180H600" stroke="var(--muted)" stroke-width="3" fill="none"/><path d="M40 90Q${(40+px)/2} 140 ${px} 140Q${(px+560)/2} 140 560 ${90-v.h*1.2}" stroke="var(--accent)" stroke-width="3" fill="none"/><path d="M${px} 140V180" stroke="var(--teal)" stroke-dasharray="4"/><text x="${px/2}" y="175">x1</text><text x="${(px+560)/2}" y="175">x2</text></svg>`}}});
+explore(g,'الدعامات والتصميم','',[['العوامل','<b>Line route</b>: المسافة والظروف الجغرافية.<br><b>Towers/poles</b>: الـ span، وزن الموصل، جهد التشغيل، التكلفة.<br><b>Clearance</b>: اتجاه الريح وحمل التلج على الموصلات.'],['أنواع الأعمدة','عمود بداية ونهاية (بشدّاد وعوازل شد)، عمود تعليق (عوازل تحميل)، وعمود زاوية عند تغيير اتجاه الخط.'],['ارتفاع البرج','كل ما الجهد يزيد (من 45 kV لحد 330–420 kV) ارتفاع البرج بيزيد عشان الـ clearance.']],true);
+quiz(g,6,[
+['Sag is:','Vertical distance between support level and lowest point of conductor',['Distance between two towers','Height of tower','Conductor diameter'],'ده تعريف الـ D في السلايد.'],
+['Sag at equal supports:','wL² / (8T)',['wL / (8T)','8T / (wL²)','wL² / T'],'L هو طول الـ span كله.'],
+['لو الـ span اتضاعف، الـ sag:','يبقى 4 أمثال',['يتضاعف','ينص','ثابت'],'D تتناسب مع L².'],
+['لو الشد T زاد، الـ sag:','يقل',['يزيد','ثابت','يتضاعف'],'لكن الشد ليه حد أقصى بسبب الـ safety factor.'],
+['Safety factor is:','Ultimate strength / working stress',['Working stress / ultimate strength','Sag / span','Weight / tension'],'T max = ultimate / factor of safety.'],
+['Wind pressure acts on the conductor:','Horizontally on its projected area',['Vertically downward','Along the conductor','On the cross-section only'],'ww = p(d+2t).'],
+['Ice loading acts:','Vertically, added to conductor weight',['Horizontally','Against gravity','Has no weight'],'wr = √((wc+wi)² + ww²).'],
+['في الدعامات المختلفة المنسوب، أوطى نقطة بتكون:','أقرب للدعامة الواطية',['أقرب للدعامة العالية','في النص دايمًا','عند الدعامة العالية'],'x1 = L/2 − Th/(wL) أقل من نص الـ span.']]);
+}});
+L.push({title:'عوازل الخطوط الهوائية',en:'Insulator types · string voltage distribution & efficiency',from:199,to:221,notes:{216:'المقصود disc insulator.'},build(g){
+calc(g,{title:'محاكي سلسلة العوازل',wide:true,formula:['m = capacitance to ground / mutual capacitance','V(k+1) = V(k) + m (V1 + … + Vk)      η = V string / (n × V bottom)'],hint:'V1 هو القرص اللي جنب الـ cross-arm، وآخر قرص جنب الموصل. زود n أو m وشوف الكفاءة.',fields:[{id:'n',label:'عدد الأقراص n',value:3,min:2,max:10,step:1,range:1},{id:'m',label:'m',value:.11,min:0,max:.5,step:.01,range:1},{id:'V',label:'V line (kV)',value:33}],presets:[['مثال السلايد',{n:3,m:.11,V:33}]],
+run({n,m,V}){const u=[1];let s=1;for(let k=1;k<n;k++){const x=u[k-1]+m*s;u.push(x);s+=x}const ph=V/Math.sqrt(3),v=u.map(x=>x*ph/s),vm=v[n-1],eff=ph/(n*vm)*100;
+let sv=`<svg viewBox="0 0 600 ${n*34+30}"><path d="M20 8H180" stroke="var(--muted)" stroke-width="5"/>`;v.forEach((x,k)=>{const y=14+k*34;sv+=`<path d="M100 ${y}v10" stroke="var(--muted)" stroke-width="3"/><ellipse cx="100" cy="${y+20}" rx="44" ry="10" fill="var(--teal)"/><rect x="180" y="${y+9}" width="${x/vm*270}" height="20" fill="var(--accent)" opacity="${.45+.55*x/vm}"/><text x="${190+x/vm*270}" y="${y+24}">V${k+1}=${fx(x,2)}kV</text>`});sv+=`<circle cx="100" cy="${n*34+22}" r="7" fill="var(--accent)"/></svg>`;
+return{rows:[['V per phase',fx(ph,3)+' kV'],...v.map((x,k)=>['V'+(k+1),`${fx(x,3)} kV (${fx(x/ph*100,1)} %)`]),['String efficiency',fx(eff,2)+' %']],viz:sv}}});
+explore(g,'مواد العوازل','',[['Porcelain','أقوى ميكانيكيًا وأغلى من الزجاج. الأتربة وتغير الحرارة مش بيأثروا على سطحه. Dielectric strength: <b>60 kV/cm</b>.'],['Glass','أرخص وعزله عالي: <b>140 kV/cm</b>. عيبه إن الرطوبة بتتكثف على سطحه.'],['Steatite','مقاومة شد وانحناء أعلى من البورسلين، فبيستخدم في أبراج الشد أو عند الانحناء الحاد للخط.'],['Composite','من أنواع العوازل المعروضة في السلايدات (جسم بوليمر بأقراص).']]);
+explore(g,'أنواع العوازل وتحسين الكفاءة','',[['Pin type','بيتثبت على عمود بـ metal pin، والموصل في groove فوقه.'],['Suspension','أقراص معلقة ورا بعض، وعددها بيزيد مع الجهد.'],['Strain','بيستحمل الشد في نهاية الخط أو عند الزوايا.'],['Shackle','بيتركب بـ D-strap ومسمار على العمود.'],['Guard ring','حلقة معدنية متوصلة بالموصل. بتعمل capacitance بين الوصلات المعدنية والخط فتعوض تيار الأرض وتساوي توزيع الجهد.'],['Arcing horn','قرون فوق وتحت السلسلة بتسحب القوس الكهربي بعيد عن أقراص العازل.']]);
+quiz(g,7,[
+['Dielectric strength of porcelain:','60 kV/cm',['140 kV/cm','21 kV/cm','400 kV/cm'],'الزجاج 140 kV/cm.'],
+['Major disadvantage of glass insulators:','Moisture condenses on the surface',['Very high cost','Low dielectric strength','Cannot be used outdoors'],'التكثف بيسهل التسريب.'],
+['Steatite is preferred for:','Tension towers and sharp turns',['Underground cables','Indoor wiring only','Transformer cores'],'مقاومة شد وانحناء أعلى.'],
+['أعلى جهد في سلسلة التعليق بيكون على القرص:','القريب من الموصل',['القريب من الـ cross-arm','اللي في النص','كلهم متساويين'],'بيشيل تيارات المكثفات الأرضية المتجمعة.'],
+['String efficiency =','V string / (n × V of unit near conductor)',['n × V unit / V string','V top / V bottom','V string / V top'],'من تعريف السلايد.'],
+['100 % string efficiency means:','Equal voltage across all discs',['No leakage at all','Zero voltage on bottom disc','Infinite number of discs'],'صعب تحقيقها عمليًا.'],
+['لو زودنا عدد الأقراص (نفس m)، الكفاءة:','بتقل',['بتزيد','ثابتة','بتبقى 100%'],'التوزيع بيبقى أقل انتظامًا. جربها في المحاكي.'],
+['A guard ring is used to:','Improve voltage distribution',['Increase sag','Reduce conductor resistance','Hold the tower'],'بيقرب التوزيع من المتساوي.'],
+['With m = ground/mutual capacitance, V2 equals:','(1 + m) V1',['m V1','(1 − m) V1','(1 + 3m) V1'],'و V3 = (1 + 3m + m²) V1.']]);
+}});
+const T3={t:[15,20,25,30,35,40,45,50,55],PVC:[1.21,1.15,1.07,1,.92,.84,.75,.66,.55],XLPE:[1.15,1.1,1.05,1,.95,.9,.84,.78,.72]},
+T4={PVC:[1.05,1,.95,.89,.84,.77,.71,.63,.55],XLPE:[1.04,1,.96,.93,.89,.85,.8,.76,.71]},
+T5d=[.5,.6,.8,1,1.25,1.5,1.75,2,2.5,3],T5={s1:[1,.98,.96,.94,.92,.91,.9,.89,.88,.87],s2:[1,.98,.94,.92,.9,.88,.86,.85,.83,.81],m:[1,.99,.96,.94,.92,.91,.9,.89,.88,.87]},
+T8=[[.77,.8,.82,.85,.88,.91],[.66,.69,.73,.76,.8,.83],[.6,.63,.68,.71,.74,.77],[.56,.59,.64,.67,.72,.75],[.53,.57,.61,.64,.7,.73]],
+T9=[[.81,.81,.87,.87,.91,.91],[.69,.70,.76,.78,.82,.84],[.62,.63,.72,.74,.77,.81],[.58,.60,.66,.70,.73,.78],[.54,.56,.63,.67,.70,.76]];
+const S=[16,25,35,50,70,95,120,150,185,240,300,400,500,630,800,1000];
+const CAB={a1:{n:'1C AL/PVC/ATA/PVC (trefoil, ground)',ins:'PVC',cores:1,g:[88,113,136,160,197,235,267,299,339,392,443,505,575,651,729,806]},
+a4:{n:'4C AL/PVC/PVC (free air)',ins:'PVC',cores:4,air:[61,81,100,125,157,192,223,256,296,352,405,477,554]},
+x3:{n:'3C AL/XLPE/PVC (ground)',ins:'XLPE',cores:3,g:[89,115,138,165,203,244,276,311,353,411,465]}};
+const cf=[['0','Trefoil · touching'],['1','Flat · touching'],['2','Trefoil · 0.15 m'],['3','Flat · 0.15 m'],['4','Trefoil · 0.30 m'],['5','Flat · 0.30 m']];
+L.push({title:'الكابلات الأرضية',en:'Construction, stress, naming, derating & selection',from:222,to:266,notes:{252:'«Page 70» بترجع لكتالوج الشركة، والجدول نفسه في السلايد اللي قبلها.',261:'معامل العمق هنا اتاخد من عمود «>185» لكن المقطع المختار 185 (يعني عمود «≤185» = 0.94). المطلوب يبقى ≈ 661 A، ونفس الاختيار 2×185 كافي.',263:'339×2 = 678 A لكل فازة، وده بيغطي الـ 676 A المطلوبة.'},build(g){
+explore(g,'طبقات الكابل من جوه لبرة','دوس على الطبقات بالترتيب.',[
+['1. Core','<b>القلب</b>: نحاس غالبًا وأحيانًا ألومنيوم. قلب أو أكتر حسب الخدمة (1φ أو 3φ).'],['2. Insulation','<b>العزل</b>: paper, varnished cambric, vulcanized bitumen, PVC, XLPE. السمك حسب الجهد.'],['3. Metallic sheath','<b>الغلاف المعدني</b>: بيحمي العزل. الألومنيوم أقوى وأخف وأرخص من الرصاص.'],['4. Bedding','<b>الفرشة</b>: شرائط ورق مع jute أو Hessian، بتحمي الغلاف من التآكل ومن ضغط التسليح.'],['5. Armouring','<b>التسليح</b>: طبقة أو اتنين سلك صلب (SWA) أو شريط (STA/ATA) للحماية الميكانيكية.'],['6. Serving','<b>الغلاف الخارجي</b>: مادة ليفية بتحمي التسليح من العوامل الجوية.']],true);
+calc(g,{title:'اقرا اسم الكابل',formula:['N [ 3 × phase + neutral ] + earth'],fields:[{id:'k',label:'عدد الكابلات على التوازي',value:1,options:[[1,'1'],[2,'2'],[3,'3'],[4,'4']]},{id:'p',label:'مقطع الفازة mm²',value:95,options:S.map(x=>[x,x])},{id:'n',label:'مقطع الـ Neutral',value:50,options:S.map(x=>[x,x])},{id:'e',label:'مقطع الأرضي',value:0,options:[[0,'مفيش'],...S.map(x=>[x,x])]}],presets:[['3×95+50',{k:1,p:95,n:50,e:0}],['(3×95+50)+25',{k:1,p:95,n:50,e:25}],['3[3×240+120]',{k:3,p:240,n:120,e:0}]],
+run({k,p,n,e}){const core=`3×${p}+${n}`;return{rows:[['الاسم',(k>1?`${k}[${core}]`:e?`(${core})+${e}`:core)+' mm²'+(k>1&&e?` + ${e}`:'')],['كابلات على التوازي',k],['إجمالي مقطع كل فازة',k*p+' mm²'],['الـ Neutral في كل كابل',n+' mm²'],['سلك الأرضي',e?e+' mm² (منفصل)':'مفيش']]}}});
+calc(g,{title:'Stress, insulation resistance, C',formula:['g max = V / (r ln(R/r))     g min = V / (R ln(R/r))','Ri = ρ/(2πl) · ln(R/r)      C = εr×10⁻⁹ / (18 ln(R/r))'],fields:[{id:'V',label:'V core-to-sheath (kV rms)',value:19},{id:'r',label:'r (cm)',value:.8},{id:'R',label:'R (cm)',value:2.2},{id:'e',label:'εr',value:3.5},{id:'l',label:'الطول (km)',value:1},{id:'p',label:'ρ (×10¹² Ω·m)',value:5}],
+run(v){if(!(v.r>0&&v.R>v.r&&v.l>0))return{error:'لازم R أكبر من r.'};const k=Math.log(v.R/v.r),c=v.e*1e-9/(18*k)*v.l*1000;return{rows:[['g max',fx(v.V/(v.r*k),2)+' kV/cm'],['g min',fx(v.V/(v.R*k),2)+' kV/cm'],['Ri',fx(v.p*1e12/(2*Math.PI*v.l*1000)*k/1e6,1)+' MΩ'],['C',fx(c*1e6,4)+' µF'],['Charging current (50 Hz)',fx(2*Math.PI*50*c*v.V*1000)+' A']]}}});
+calc(g,{title:'تحميل واختيار الكابل (Derating)',wide:true,hint:'المعاملات من Tables 3, 4, 5, 8, 9 في السلايدات. في Ex3 اختار 4 دوائر زي حل السلايد.',formula:['I derated = I table × K temp × K depth × K group','I required = I load / (K temp × K depth × K group)'],
+fields:[{id:'c',label:'نوع الكابل',value:'a1',options:Object.entries(CAB).map(([k,o])=>[k,o.n])},{id:'s',label:'المقطع للفحص mm²',value:185,options:S.map(x=>[x,x])},{id:'t',label:'درجة الحرارة °C',value:45,options:T3.t.map(x=>[x,x])},{id:'d',label:'عمق الدفن m (للأرض)',value:1,options:T5d.map(x=>[x,x])},{id:'nc',label:'عدد الدوائر المتجاورة',value:4,options:[1,2,3,4,5,6].map(x=>[x,x])},{id:'f',label:'طريقة الرص (للأرض)',value:'2',options:cf},{id:'I',label:'تيار الحمل (A)',value:300}],
+presets:[['Ex1: 4C في الهوا 50°',{c:'a4',s:95,t:50,nc:1,I:127}],['Ex2: 3C XLPE',{c:'x3',s:240,t:50,d:.8,nc:3,f:'1',I:210}],['Ex3: 1C لحمل 300 A',{c:'a1',s:185,t:45,d:1,nc:4,f:'2',I:300}]],
+run(v){const o=CAB[v.c],i=T3.t.indexOf(v.t),air=!!o.air,base=(o.air||o.g)[S.indexOf(v.s)];const kt=(air?T3:T4)[o.ins][i];
+const depthKey=s=>o.cores>1?'m':s<=185?'s1':'s2',kd=s=>air?1:T5[depthKey(s)][T5d.indexOf(v.d)],kg=air||v.nc<2?1:(o.cores>1?T9:T8)[v.nc-2][+v.f],K=s=>kt*kd(s)*kg;
+const table=o.air||o.g,picks=[];for(let n=1;n<=4;n++){const j=table.findIndex((a,j)=>a*K(S[j])*n>=v.I);if(j>=0)picks.push([`اختيار بـ ${n} على التوازي`,`${n} × ${S[j]} mm² → ${fx(table[j]*K(S[j])*n,1)} A`])}
+const rows=[['K temp ('+(air?'Table 3':'Table 4')+')',kt]];if(!air){rows.push(['K depth (Table 5)',kd(v.s)],['K group ('+(o.cores>1?'Table 9':'Table 8')+')',kg])}
+if(base){rows.push(['I من الجدول',base+' A'],['I بعد الـ derating',fx(base*K(v.s),1)+' A'],['كابل واحد من المقطع ده يكفي؟',base*K(v.s)>=v.I?'أيوه':'لأ'],['عدد الكابلات المطلوب من المقطع ده',Math.max(1,Math.ceil(v.I/(base*K(v.s))))])}else rows.push(['المقطع ده','مش موجود في جدول النوع المختار']);
+rows.push(['I required عند المقطع المختار',fx(v.I/K(v.s),1)+' A'],...(picks.length?picks:[['الاختيار','محتاج أكتر من 4 على التوازي']]));
+return{rows,note:air?'في الهوا استخدمنا معامل الحرارة بس.':'عدد الدوائر المتوازية الجديدة بيغيّر معامل التجميع، فراجع K group بعد الاختيار. ممكن مقطع أكبر وعدد أقل أو العكس يبقى أوفر.'}}});
+explore(g,'تصنيف الكابلات والأعطال','',[['LT','Low tension: لحد <b>1 kV</b>'],['HT','High tension: لحد <b>11 kV</b>'],['ST','Super tension: لحد <b>33 kV</b>'],['EHT','Extra high tension: لحد <b>66 kV</b>'],['Extra super','<b>132 kV</b> وأعلى'],['Fault detection','جهاز مولد إشارة بيتوصل بالكابل، وجهاز مستقبل بيتتبع المجال المغناطيسي أو الصوت لحد مكان العطل.']],true);
+quiz(g,8,[
+['The innermost part of a cable:','Core (conductor)',['Serving','Armouring','Bedding'],'وحواليه العزل.'],
+['Purpose of armouring:','Protect from mechanical injury',['Increase insulation resistance','Reduce voltage','Carry load current'],'سلك أو شريط صلب.'],
+['The layer that protects armouring from atmosphere:','Serving',['Bedding','Sheath','Insulation'],'أبعد طبقة برة.'],
+['Cable for operating voltage up to 33 kV:','Super tension',['Low tension','High tension','Extra high tension'],'LT 1، HT 11، ST 33، EHT 66.'],
+['Dielectric stress is maximum at:','The conductor surface',['The sheath inner surface','The serving','Middle of insulation always'],'g max = V / (r ln(R/r)).'],
+['الصيغة 3×95+50 mm² معناها:','3 فازات 95 و neutral 50',['3 كابلات 145','فازة 50 و neutral 95','4 أطراف 95'],'كابل multi-core بـ 4 cores.'],
+['لما درجة الحرارة تزيد، تيار تحميل الكابل:','يقل',['يزيد','ثابت','يتضاعف'],'معامل الـ derating أقل من 1 فوق الحرارة المرجعية.'],
+['Which insulation is rated 90 °C in the tables?','XLPE',['PVC','Paper','Jute'],'PVC عند 70 °C.'],
+['Ex1: 4C 95 mm², 192 A في الهوا عند 50 °C. التيار المسموح ≈','127 A',['192 A','290 A','106 A'],'192 × 0.66 ≈ 127 A.']]);
+}});
+const tabs=document.getElementById('tabs'),main=document.getElementById('main'),panels=[];let cur=0,zoom=null;
+const src=p=>`lec${L.findIndex(l=>p>=l.from&&p<=l.to)+1}/${String(p).padStart(3,'0')}.webp`;
+function viewer(sec,lec,idx){let n=lec.to-lec.from+1,k=Math.min(Math.max(store.get('pos'+idx,0),0),n-1);
+ const img=$('img',{alt:''}),frame=$('div',{class:'frame',title:'دوس للتكبير'},img),range=$('input',{type:'range',min:1,max:n,'aria-label':'رقم السلايد'}),count=$('span',{class:'count'}),note=$('div',{class:'note'}),thumbs=$('div',{class:'thumbs'});
+ function go(j,scroll=true){k=Math.min(Math.max(j,0),n-1);const p=lec.from+k;img.src=src(p);img.alt=`Lecture ${idx+1} slide ${k+1}`;range.value=k+1;count.textContent=`${k+1} / ${n}`;
+  const t=lec.notes&&lec.notes[p];note.hidden=!t;note.textContent=t?'ملاحظة على السلايد: '+t:'';
+  [...thumbs.children].forEach((b,i)=>b.classList.toggle('on',i===k));const b=thumbs.children[k];if(b&&scroll)thumbs.scrollTo({left:b.offsetLeft-thumbs.offsetLeft-thumbs.clientWidth/2+48,behavior:'smooth'});
+  if(zoom)zoom.img.src=img.src;if(k+1<n)new Image().src=src(p+1);store.set('pos'+idx,k)}
+ for(let i=0;i<n;i++)thumbs.append($('button',{type:'button','aria-label':'سلايد '+(i+1),onclick:()=>go(i)},$('img',{src:src(lec.from+i),loading:'lazy',alt:''})));
+ range.oninput=()=>go(range.value-1);
+ function open(){const zi=$('img',{src:img.src,alt:''}),close=()=>{box.remove();zoom=null};
+  const box=$('div',{class:'zoom',role:'dialog','aria-label':'عرض مكبر'},zi,$('div',{},$('button',{type:'button',onclick:()=>go(k-1)},'◀'),$('button',{type:'button',onclick:close},'إغلاق ✕'),$('button',{type:'button',onclick:()=>go(k+1)},'▶')));
+  zoom={img:zi,close};document.body.append(box);swipe(box);box.querySelectorAll('button')[2].focus()}
+ function swipe(e){let x=null;e.addEventListener('touchstart',v=>x=v.touches.length===1?v.touches[0].clientX:null,{passive:true});e.addEventListener('touchend',v=>{if(x==null)return;const d=v.changedTouches[0].clientX-x;if(Math.abs(d)>50)go(k+(d<0?1:-1))},{passive:true})}
+ frame.onclick=open;swipe(frame);
+ sec.append($('div',{class:'stage'},frame,$('div',{class:'bar'},$('button',{type:'button','aria-label':'السابق',onclick:()=>go(k-1)},'◀'),count,$('button',{type:'button','aria-label':'التالي',onclick:()=>go(k+1)},'▶'),range,$('button',{type:'button',onclick:open},'⛶ تكبير')),note,thumbs));
+ go(k,false);return{step:d=>go(k+d)}}
+function show(i){cur=i;[...tabs.children].forEach((b,k)=>b.setAttribute('aria-selected',k===i));panels.forEach((p,k)=>p&&(p.el.hidden=k!==i));
+ if(!panels[i]){const l=L[i],el=$('section',{role:'tabpanel'},$('h2',{},`محاضرة ${i+1}: ${l.title}`),$('p',{class:'sub',dir:'ltr',style:'text-align:right'},l.en));main.append(el);const v=viewer(el,l,i);el.append($('h2',{},'طبّق بإيدك'));const g=$('div',{class:'grid'});el.append(g);panels[i]={el,v};l.build(g)}}
+L.forEach((l,i)=>tabs.append($('button',{type:'button',role:'tab',title:l.title,onclick:()=>{history.replaceState(null,'','#lec-'+(i+1));const top=main.offsetTop-tabs.offsetHeight;show(i);if(scrollY>top)scrollTo(0,top)}},'محاضرة',$('b',{},String(i+1)))));
+const fromHash=()=>{const m=/^#lec-([1-8])$/.exec(location.hash);return m?m[1]-1:null};
+addEventListener('hashchange',()=>{const i=fromHash();if(i!=null)show(i)});
+addEventListener('keydown',e=>{if(zoom&&e.key==='Escape')return zoom.close();if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')panels[cur].v.step(1);if(e.key==='ArrowLeft')panels[cur].v.step(-1)});
+show(fromHash()??0);
+</script>
+
+</body>
+</html>
